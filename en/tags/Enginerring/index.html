@@ -33,7 +33,204 @@
       switchTab();
       window.addEventListener('hashchange', switchTab, false);
   })();
-  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.2.0"></head><body class="is-2-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/en/"><img src="/en/gallery/site/logo.png" alt="Fedeoo&#039;s Blog" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/en/">Home</a><a class="navbar-item" href="/en/archives">Archives</a><a class="navbar-item" href="/en/categories">Categories</a><a class="navbar-item" href="/en/tags">Tags</a><a class="navbar-item" href="/en/about">About</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="简体中文" href="https://blog.feibyte.com/">简体中文</a><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/feibyte/feibyte.github.io"><i class="fab fa-github"></i></a><a class="navbar-item search" title="Search" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-8-widescreen"><div class="card"><div class="card-content"><nav class="breadcrumb" aria-label="breadcrumbs"><ul><li><a href="/en/tags">Tags</a></li><li class="is-active"><a href="#" aria-current="page">Enginerring</a></li></ul></nav></div></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-07-20T11:56:00.000Z" title="7/20/2026, 11:56:00 AM">2026-07-20</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-07-20T12:05:00.000Z" title="7/20/2026, 12:05:00 PM">2026-07-20</time></span><span class="level-item">5 minutes read (About 729 words)</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/en/2026/07/20/3a3c98c8-f668-807e-8878-dcd1adf01421/">Don&#039;t Design Components. Discover Them.</a></p><div class="content"><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p>Recently, while working on our Design System, I realized that most of our discussions weren’t really about implementation—they were about abstraction.</p>
+  </script><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.2.0"></head><body class="is-2-column"><nav class="navbar navbar-main"><div class="container navbar-container"><div class="navbar-brand justify-content-center"><a class="navbar-item navbar-logo" href="/en/"><img src="/en/gallery/site/logo.png" alt="Fedeoo&#039;s Blog" height="28"></a></div><div class="navbar-menu"><div class="navbar-start"><a class="navbar-item" href="/en/">Home</a><a class="navbar-item" href="/en/archives">Archives</a><a class="navbar-item" href="/en/categories">Categories</a><a class="navbar-item" href="/en/tags">Tags</a><a class="navbar-item" href="/en/about">About</a></div><div class="navbar-end"><a class="navbar-item" target="_blank" rel="noopener" title="简体中文" href="https://blog.feibyte.com/">简体中文</a><a class="navbar-item" target="_blank" rel="noopener" title="Download on GitHub" href="https://github.com/feibyte/feibyte.github.io"><i class="fab fa-github"></i></a><a class="navbar-item search" title="Search" href="javascript:;"><i class="fas fa-search"></i></a></div></div></div></nav><section class="section"><div class="container"><div class="columns"><div class="column order-2 column-main is-8-tablet is-8-desktop is-8-widescreen"><div class="card"><div class="card-content"><nav class="breadcrumb" aria-label="breadcrumbs"><ul><li><a href="/en/tags">Tags</a></li><li class="is-active"><a href="#" aria-current="page">Enginerring</a></li></ul></nav></div></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-12-16T23:37:00.000Z" title="12/16/2026, 11:37:00 PM">2026-12-16</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-12-16T23:37:00.000Z" title="12/16/2026, 11:37:00 PM">2026-12-16</time></span><span class="level-item">12 minutes read (About 1791 words)</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/en/2026/12/16/438c98c8-f668-80e9-89a1-c422f75488ec/">Feature-Based vs Domain-Based Architecture: Finding the Right Balance in an Nx Monorepo</a></p><div class="content"><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p>As frontend applications grow, their architecture inevitably becomes more complicated.</p>
+<p>What starts as a simple feature-based structure gradually accumulates dependencies between features. Shared services become difficult to locate. Business logic gets duplicated. Different applications implement similar functionality in different ways.</p>
+<p>Eventually, someone proposes a bigger architectural change: move everything into business-domain libraries, introduce an Nx monorepo, and establish clear boundaries between domains.</p>
+<p>It sounds like a natural evolution.</p>
+<p>But is it always the right direction?</p>
+<p>Recently, I revisited an architectural discussion in our Angular applications. After exploring different approaches, reviewing industry practices, and examining our actual dependencies, I came to a slightly different conclusion.</p>
+<p>I believe we should organize reusable business capabilities around domains, but keep user-facing features within individual applications.</p>
+<p>This distinction might sound subtle, but it has significant implications for how we structure and evolve frontend applications.</p>
+<h2 id="1-The-Problem-Feature-Based-Architecture-Doesn’t-Scale-Forever"><a href="#1-The-Problem-Feature-Based-Architecture-Doesn’t-Scale-Forever" class="headerlink" title="1. The Problem: Feature-Based Architecture Doesn’t Scale Forever"></a>1. The Problem: Feature-Based Architecture Doesn’t Scale Forever</h2><p>Our original architecture was primarily feature-based.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">app/</span><br><span class="line">  features/</span><br><span class="line">    accounts/</span><br><span class="line">    payments/</span><br><span class="line">    cards/</span><br><span class="line">  shared/</span><br></pre></td></tr></table></figure>
+
+<p>This is a perfectly reasonable starting point. Features are easy to understand, developers can find functionality quickly, and the structure reflects how we build user-facing functionality.</p>
+<p>However, as the application grows, some problems start to emerge.</p>
+<p>The most obvious one is feature-to-feature dependencies.</p>
+<p>For example, one feature might need information from another feature. Instead of having a clear capability boundary, features start referencing each other’s services, components, stores, selectors, or actions.</p>
+<p>NgRx can make this coupling particularly apparent.</p>
+<p>Two otherwise independent features might communicate through the same global store. One feature dispatches an action, another reacts to it, and suddenly their implementations are coupled.</p>
+<p>The problem isn’t necessarily that they need to share information. It’s that the mechanism through which they communicate creates unnecessary dependencies.</p>
+<p>Over time, the feature structure becomes less independent than it initially appeared.</p>
+<h2 id="2-The-Proposed-Solution-Domain-Oriented-Nx-Monorepo"><a href="#2-The-Proposed-Solution-Domain-Oriented-Nx-Monorepo" class="headerlink" title="2. The Proposed Solution: Domain-Oriented Nx Monorepo"></a>2. The Proposed Solution: Domain-Oriented Nx Monorepo</h2><p>One proposed direction was to adopt Nx and organize the application around business domains.</p>
+<p>For example:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">libs/</span><br><span class="line">  accounts/</span><br><span class="line">    features/</span><br><span class="line">    ui/</span><br><span class="line">    data-access/</span><br><span class="line">    domain/</span><br><span class="line"></span><br><span class="line">  payments/</span><br><span class="line">    features/</span><br><span class="line">    ui/</span><br><span class="line">    data-access/</span><br><span class="line">    domain/</span><br><span class="line"></span><br><span class="line">  cards/</span><br><span class="line">    features/</span><br><span class="line">    ui/</span><br><span class="line">    data-access/</span><br><span class="line">    domain/</span><br></pre></td></tr></table></figure>
+
+<p>The idea is attractive.</p>
+<p>Each domain owns everything related to its business capability, including features, UI, data access, and business logic.</p>
+<p>This provides clearer ownership, makes reuse easier to reason about, and allows Nx to enforce dependency boundaries.</p>
+<p>We also have multiple applications, such as internet banking, mobile banking, and other web applications. Moving common capabilities into domain libraries seems like a natural way to reduce duplication.</p>
+<p>But after a year of migration, progress was limited.</p>
+<p>And looking more closely, I started questioning whether moving every feature into a domain library was actually necessary.</p>
+<h2 id="3-The-Hidden-Cost-of-Architectural-Migration"><a href="#3-The-Hidden-Cost-of-Architectural-Migration" class="headerlink" title="3. The Hidden Cost of Architectural Migration"></a>3. The Hidden Cost of Architectural Migration</h2><p>One thing I learned from this exploration is that architectural problems and migration problems are not necessarily the same thing.</p>
+<p>Our existing application has accumulated dependencies over time.</p>
+<p>Some features depend on application-level services. Some services are shared between multiple features. Some functionality is already reused across different applications.</p>
+<p>Moving a feature into a domain library isn’t simply moving a folder.</p>
+<p>It might require extracting application services, resolving routing dependencies, redesigning interfaces, and changing dependencies across multiple applications.</p>
+<p>This creates long-tail migration work.</p>
+<p>Worse, we could end up with an inconsistent structure where some features have been moved into domain libraries while others remain in applications.</p>
+<p>And what happens when we discover that a feature we moved into a domain actually depends heavily on application routing or workflow orchestration?</p>
+<p>We might have to move it back.</p>
+<p>This is architectural churn without necessarily delivering additional business value.</p>
+<p>I started asking a more fundamental question:</p>
+<p><strong>Do user-facing features really belong inside business domains?</strong></p>
+<h2 id="4-Business-Domains-and-User-Journeys-Are-Different-Things"><a href="#4-Business-Domains-and-User-Journeys-Are-Different-Things" class="headerlink" title="4. Business Domains and User Journeys Are Different Things"></a>4. Business Domains and User Journeys Are Different Things</h2><p>This is probably the most important insight from my exploration.</p>
+<p>Business domains and user journeys are not the same architectural boundary.</p>
+<p>Consider a credit card application flow.</p>
+<p>A user might need to:</p>
+<ul>
+<li><p>Select a card.</p>
+</li>
+<li><p>Enter personal information.</p>
+</li>
+<li><p>Update their residential address.</p>
+</li>
+<li><p>Verify their identity.</p>
+</li>
+<li><p>Review the application.</p>
+</li>
+</ul>
+<p>These operations might involve several business domains:</p>
+<ul>
+<li><p>Cards.</p>
+</li>
+<li><p>Customers.</p>
+</li>
+<li><p>Identity.</p>
+</li>
+<li><p>Accounts.</p>
+</li>
+</ul>
+<p>From a business perspective, these capabilities have different ownership.</p>
+<p>But from a frontend perspective, they are part of one continuous user experience.</p>
+<p>Now imagine a product requirement changes.</p>
+<p>Previously, updating a residential address required navigating to the Customer Profile section, making the change, and returning to the card application.</p>
+<p>Now the product team wants users to update their address directly within the application flow.</p>
+<p>Where should this functionality live?</p>
+<p>If we strictly organize everything around domains, we might find ourselves introducing another layer, such as a Journey or Workflow library, to compose capabilities from multiple domains.</p>
+<p>But what have we achieved?</p>
+<p>We have introduced another package simply to accommodate the fact that frontend user experiences cross business-domain boundaries.</p>
+<p>And frontend requirements change frequently.</p>
+<p>A relatively small UI change could force us to reconsider package ownership and dependencies.</p>
+<p>I don’t think that is a good trade-off.</p>
+<p>The frontend needs a composition layer that is free to combine business capabilities into cohesive user experiences.</p>
+<p><strong>Domain boundaries should help us manage business complexity, not dictate how we compose every user journey.</strong></p>
+<h2 id="5-A-Different-Approach-Features-Domains-Shared"><a href="#5-A-Different-Approach-Features-Domains-Shared" class="headerlink" title="5. A Different Approach: Features + Domains + Shared"></a>5. A Different Approach: Features + Domains + Shared</h2><p>Instead of moving all features into domain libraries, I propose keeping features within individual applications and extracting reusable business capabilities into domain libraries.</p>
+<p>The structure would look something like this:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">apps/</span><br><span class="line">  internet-banking/</span><br><span class="line">    features/</span><br><span class="line">      account-overview/</span><br><span class="line">      card-management/</span><br><span class="line">      payment-workflow/</span><br><span class="line">      customer-profile/</span><br><span class="line"></span><br><span class="line">  mobile-banking/</span><br><span class="line">    features/</span><br><span class="line">      account-overview/</span><br><span class="line">      card-management/</span><br><span class="line"></span><br><span class="line">libs/</span><br><span class="line">  domains/</span><br><span class="line">    accounts/</span><br><span class="line">    cards/</span><br><span class="line">    payments/</span><br><span class="line">    customers/</span><br><span class="line">    transactions/</span><br><span class="line"></span><br><span class="line">  shared/</span><br><span class="line">    ui/</span><br><span class="line">    utilities/</span><br><span class="line">    infrastructure/</span><br></pre></td></tr></table></figure>
+
+<p>Each layer has a different responsibility.</p>
+<h3 id="Features-Own-user-facing-experiences"><a href="#Features-Own-user-facing-experiences" class="headerlink" title="Features: Own user-facing experiences"></a>Features: Own user-facing experiences</h3><p>Features contain pages, workflows, orchestration, and application-specific functionality.</p>
+<p>They don’t need to be shared to justify their existence.</p>
+<p>A feature might consume several domain capabilities to implement one user journey.</p>
+<h3 id="Domains-Own-reusable-business-capabilities"><a href="#Domains-Own-reusable-business-capabilities" class="headerlink" title="Domains: Own reusable business capabilities"></a>Domains: Own reusable business capabilities</h3><p>A domain library is not simply a place for backend communication or shared business logic.</p>
+<p>It can contain everything that belongs to that business capability:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">domains/accounts/</span><br><span class="line">  ui/</span><br><span class="line">    account-selector/</span><br><span class="line">    account-summary/</span><br><span class="line"></span><br><span class="line">  data-access/</span><br><span class="line">    account-api/</span><br><span class="line">    account-queries/</span><br><span class="line"></span><br><span class="line">  services/</span><br><span class="line">  models/</span><br></pre></td></tr></table></figure>
+
+<p>Domain UI doesn’t have to be purely presentational.</p>
+<p>An account selector might understand account types, retrieve eligible accounts, and encapsulate account-specific business rules.</p>
+<p>That’s perfectly reasonable domain functionality.</p>
+<p>It can be consumed by multiple features, including features in different applications.</p>
+<h3 id="Shared-Own-generic-capabilities"><a href="#Shared-Own-generic-capabilities" class="headerlink" title="Shared: Own generic capabilities"></a>Shared: Own generic capabilities</h3><p>Shared libraries contain functionality without a specific business-domain owner.</p>
+<p>Examples include generic UI primitives, utilities, and infrastructure.</p>
+<p>We should avoid turning shared into a dumping ground for everything used by multiple domains.</p>
+<p>Reusability alone doesn’t determine ownership.</p>
+<h2 id="6-Dependencies-Don’t-Have-to-Be-Completely-Isolated"><a href="#6-Dependencies-Don’t-Have-to-Be-Completely-Isolated" class="headerlink" title="6. Dependencies Don’t Have to Be Completely Isolated"></a>6. Dependencies Don’t Have to Be Completely Isolated</h2><p>Another interesting finding was that we don’t necessarily need to enforce complete independence between domains.</p>
+<p>A common instinct is to avoid domain dependencies altogether.</p>
+<p>But this often leads to two undesirable outcomes:</p>
+<ol>
+<li><p>Duplicating functionality.</p>
+</li>
+<li><p>Moving everything into a generic shared library.</p>
+</li>
+</ol>
+<p>Neither is necessarily better.</p>
+<p>Instead, I think we should allow domain dependencies to form a directed acyclic graph (DAG).</p>
+<p>For example:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">     Payments</span><br><span class="line">     /      \</span><br><span class="line">Accounts    Cards</span><br><span class="line">     \      /</span><br><span class="line">     Customers</span><br></pre></td></tr></table></figure>
+
+<p>The important constraints are:</p>
+<ul>
+<li><p>Dependencies must be explicit.</p>
+</li>
+<li><p>Circular dependencies are prohibited.</p>
+</li>
+<li><p>Domains should consume public capabilities rather than internal implementation details.</p>
+</li>
+<li><p>Functionality shouldn’t be moved into shared just to avoid a legitimate domain dependency.</p>
+</li>
+</ul>
+<p>The goal isn’t to eliminate dependencies.</p>
+<p>It’s to make dependencies understandable and intentional.</p>
+<h2 id="7-Nx-Is-an-Enforcement-Mechanism-Not-an-Architectural-Prescription"><a href="#7-Nx-Is-an-Enforcement-Mechanism-Not-an-Architectural-Prescription" class="headerlink" title="7. Nx Is an Enforcement Mechanism, Not an Architectural Prescription"></a>7. Nx Is an Enforcement Mechanism, Not an Architectural Prescription</h2><p>I also think it’s important to distinguish Nx from the architecture itself.</p>
+<p>Nx provides useful capabilities:</p>
+<ul>
+<li><p>Dependency graph visualization.</p>
+</li>
+<li><p>Project boundary enforcement.</p>
+</li>
+<li><p>Build and test orchestration.</p>
+</li>
+<li><p>Incremental builds and caching.</p>
+</li>
+<li><p>Dependency constraints through tags and ESLint.</p>
+</li>
+</ul>
+<p>But adopting Nx doesn’t mean we have to organize everything exclusively around business domains.</p>
+<p>We can keep application-level features while using Nx to manage and enforce boundaries.</p>
+<p>For example, our dependency rules could be:</p>
+<p>Feature-to-feature dependencies and domain-to-feature dependencies are prohibited.</p>
+<p>Domain-to-domain dependencies are allowed, provided they don’t introduce cycles.</p>
+<p>These rules should be enforced early through Nx and ESLint rather than relying on developers to remember architectural conventions.</p>
+<h2 id="8-Reduce-Coupling-at-Its-Source"><a href="#8-Reduce-Coupling-at-Its-Source" class="headerlink" title="8. Reduce Coupling at Its Source"></a>8. Reduce Coupling at Its Source</h2><p>There is another important improvement that complements this architecture: separating server state from application state.</p>
+<p>In our existing application, NgRx has become one of the mechanisms through which features communicate.</p>
+<p>Moving server state to TanStack Query helps reduce this coupling.</p>
+<p>Instead of maintaining a global store for backend data, features can independently retrieve and manage the server state they need.</p>
+<p>We can still share API clients, query definitions, and domain-specific data-access functionality.</p>
+<p>Of course, TanStack Query doesn’t solve every dependency problem. Cross-feature business workflows and application-level state still need deliberate ownership.</p>
+<p>But it removes one significant source of unnecessary coupling.</p>
+<h2 id="9-The-Evolution-Doesn’t-Have-to-Be-a-Big-Bang-Migration"><a href="#9-The-Evolution-Doesn’t-Have-to-Be-a-Big-Bang-Migration" class="headerlink" title="9. The Evolution Doesn’t Have to Be a Big-Bang Migration"></a>9. The Evolution Doesn’t Have to Be a Big-Bang Migration</h2><p>I don’t think applications need to move directly from feature-based architecture to a fully domain-oriented monorepo.</p>
+<p>A more practical evolution might look like this:</p>
+<p><strong>Stage 1: Feature-based application</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">app/</span><br><span class="line">  features/</span><br><span class="line">  shared/</span><br></pre></td></tr></table></figure>
+
+<p>Organize around user-facing functionality.</p>
+<p><strong>Stage 2: Introduce domain capabilities</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">app/</span><br><span class="line">  features/</span><br><span class="line">  shared/</span><br><span class="line"></span><br><span class="line">libs/</span><br><span class="line">  domains/</span><br></pre></td></tr></table></figure>
+
+<p>Extract reusable business capabilities when their ownership and reuse become clear.</p>
+<p><strong>Stage 3: Adopt Nx and enforce boundaries</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">apps/</span><br><span class="line">libs/</span><br><span class="line">  features/</span><br><span class="line">  domains/</span><br><span class="line">  shared/</span><br></pre></td></tr></table></figure>
+
+<p>At this stage, Nx provides the tooling and dependency enforcement needed to manage a growing application and multiple applications.</p>
+<p>Notice that the feature-oriented organization doesn’t disappear.</p>
+<p><strong>Stage 4: Consider further distribution only when justified</strong></p>
+<p>Micro-frontends, separately published packages, or polyrepos might make sense when independent deployment, release cycles, or organizational ownership genuinely require them.</p>
+<p>They shouldn’t be the automatic next step simply because the application has grown.</p>
+<h2 id="10-Final-Thoughts"><a href="#10-Final-Thoughts" class="headerlink" title="10. Final Thoughts"></a>10. Final Thoughts</h2><p>I don’t think there is one universally correct frontend architecture.</p>
+<p>But I do think we sometimes confuse architectural purity with practical maintainability.</p>
+<p>A perfectly domain-isolated frontend might look appealing on a diagram. However, if it makes ordinary product changes unnecessarily difficult, introduces migration overhead, or requires developers to constantly navigate architectural abstractions, we should question whether the boundaries are serving us.</p>
+<p>My preferred approach is:</p>
+<ul>
+<li><p>Organize around user-facing features.</p>
+</li>
+<li><p>Encapsulate reusable business capabilities within domains.</p>
+</li>
+<li><p>Allow domains to depend on each other through explicit, acyclic dependencies.</p>
+</li>
+<li><p>Keep generic functionality in shared.</p>
+</li>
+<li><p>Use Nx to enforce boundaries, not dictate the entire application structure.</p>
+</li>
+<li><p>Migrate incrementally rather than forcing every existing feature into a new structure.</p>
+</li>
+</ul>
+<p>The central idea is simple:</p>
+<p><strong>Features are about what users do. Domains are about what the business owns.</strong></p>
+<p>They are related, but they don’t have to share the same boundaries.</p>
+<p>A good frontend architecture should preserve both: clear ownership of business capabilities and enough flexibility to build cohesive user experiences.</p>
+<p>That’s the balance I’m aiming for.</p>
+</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-07-20T11:56:00.000Z" title="7/20/2026, 11:56:00 AM">2026-07-20</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-07-20T12:05:00.000Z" title="7/20/2026, 12:05:00 PM">2026-07-20</time></span><span class="level-item">5 minutes read (About 729 words)</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/en/2026/07/20/3a3c98c8-f668-807e-8878-dcd1adf01421/">Don&#039;t Design Components. Discover Them.</a></p><div class="content"><h1 id=""><a href="#" class="headerlink" title=""></a></h1><p>Recently, while working on our Design System, I realized that most of our discussions weren’t really about implementation—they were about abstraction.</p>
 <p>It started with what seemed like a straightforward request from design: implement a reusable <strong>Progress Tile</strong> component.</p>
 <p>The design library presented it as a single component with four layout variations. At first glance, the implementation looked simple enough. We could build a configurable component with a handful of variants and expose enough props to support every layout.</p>
 <p>But the more we explored the design, the more uncomfortable it became.</p>
@@ -280,7 +477,7 @@
 </ul>
 <p>In many cases, workflow or feature-level boundaries are more natural than backend-style domain boundaries.</p>
 <p>Good frontend architecture should reduce coordination cost and improve composability — not introduce layers that only exist to manage existing layers.</p>
-</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-04-15T10:07:00.000Z" title="4/15/2026, 10:07:00 AM">2026-04-15</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-04-15T10:53:00.000Z" title="4/15/2026, 10:53:00 AM">2026-04-15</time></span><span class="level-item">2 minutes read (About 356 words)</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/en/2026/04/15/343c98c8-f668-8086-b4e7-c02d3b982528/">Command vs Event: It’s About Where the Logic Lives</a></p><div class="content"><p>In most cases, the decision between sync and async is straightforward.</p>
+</div></article></div><div class="card"><article class="card-content article" role="article"><div class="article-meta is-size-7 is-uppercase level is-mobile"><div class="level-left"><span class="level-item">Posted&nbsp;<time dateTime="2026-04-15T10:07:00.000Z" title="4/15/2026, 10:07:00 AM">2026-04-15</time></span><span class="level-item">Updated&nbsp;<time dateTime="2026-12-17T10:44:00.000Z" title="12/17/2026, 10:44:00 AM">2026-12-17</time></span><span class="level-item">2 minutes read (About 356 words)</span></div></div><p class="title is-3 is-size-4-mobile"><a class="link-muted" href="/en/2026/04/15/343c98c8-f668-8086-b4e7-c02d3b982528/">Command vs Event: It’s About Where the Logic Lives</a></p><div class="content"><p>In most cases, the decision between sync and async is straightforward.</p>
 <p>If you must know the result immediately (e.g. payment authorization, OTP), you go synchronous.</p>
 <p>Otherwise, you go async.</p>
 <p>The real question is:</p>
@@ -350,7 +547,7 @@
 <li><p>Choose <strong>Event</strong> when reducing coupling and enabling future extensibility matters more</p>
 </li>
 </ul>
-</div></article></div></div><div class="column column-left is-4-tablet is-4-desktop is-4-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="/en/gallery/site/shark.png" alt="Fedeoo"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Fedeoo</p><p class="is-size-6 is-block">Engineer</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>Sydney</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">Posts</p><a href="/en/archives"><p class="title">15</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Category</p><a href="/en/categories"><p class="title">1</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Tags</p><a href="/en/tags"><p class="title">22</p></a></div></div></nav></div></div><!--!--><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">Categories</h3><ul class="menu-list"><li><a class="level is-mobile" href="/en/categories/Explorations/"><span class="level-start"><span class="level-item">Explorations</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li></ul></div></div></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">Recents</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-10-29T11:14:00.000Z">2026-10-29</time></p><p class="title"><a href="/en/2026/10/29/408c98c8-f668-80ca-bb44-de39d1021df6/">Building Composable Form Fields in Angular</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-08-29T01:07:00.000Z">2026-08-29</time></p><p class="title"><a href="/en/2026/08/29/3cbc98c8-f668-806c-b403-df461346b1ff/">Typed Errors: Is Effect Solving Too Much?</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-07-20T11:56:00.000Z">2026-07-20</time></p><p class="title"><a href="/en/2026/07/20/3a3c98c8-f668-807e-8878-dcd1adf01421/">Don&#039;t Design Components. Discover Them.</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-05-14T04:07:00.000Z">2026-05-14</time></p><p class="title"><a href="/en/2026/05/14/360c98c8-f668-8090-a347-c347e2947b34/">Frontend Architecture and the Illusion of Boundaries</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-04-15T10:07:00.000Z">2026-04-15</time></p><p class="title"><a href="/en/2026/04/15/343c98c8-f668-8086-b4e7-c02d3b982528/">Command vs Event: It’s About Where the Logic Lives</a></p></div></article></div></div><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">Tags</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/en/tags/Serviceless/"><span class="tag">Serviceless</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Porgamming/"><span class="tag">Porgamming</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Enginerring/"><span class="tag">Enginerring</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/FE/"><span class="tag">FE</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Design-System/"><span class="tag">Design System</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/AWS/"><span class="tag">AWS</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Logging/"><span class="tag">Logging</span><span class="tag">1</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Error-Handling/"><span class="tag">Error Handling</span><span class="tag">1</span></a></div></div></div></div></div></div><!--!--></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/en/"><img src="/en/gallery/site/logo.png" alt="Fedeoo&#039;s Blog" height="28"></a><p class="is-size-7"><span>&copy; 2026 Fedeoo</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p></div><div class="level-end"></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("en");</script><script>var IcarusThemeSettings = {
+</div></article></div></div><div class="column column-left is-4-tablet is-4-desktop is-4-widescreen  order-1"><div class="card widget" data-type="profile"><div class="card-content"><nav class="level"><div class="level-item has-text-centered flex-shrink-1"><div><figure class="image is-128x128 mx-auto mb-2"><img class="avatar is-rounded" src="/en/gallery/site/shark.png" alt="Fedeoo"></figure><p class="title is-size-4 is-block" style="line-height:inherit;">Fedeoo</p><p class="is-size-6 is-block">Engineer</p><p class="is-size-6 is-flex justify-content-center"><i class="fas fa-map-marker-alt mr-1"></i><span>Sydney</span></p></div></div></nav><nav class="level is-mobile"><div class="level-item has-text-centered is-marginless"><div><p class="heading">Posts</p><a href="/en/archives"><p class="title">16</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Category</p><a href="/en/categories"><p class="title">1</p></a></div></div><div class="level-item has-text-centered is-marginless"><div><p class="heading">Tags</p><a href="/en/tags"><p class="title">22</p></a></div></div></nav></div></div><!--!--><div class="card widget" data-type="categories"><div class="card-content"><div class="menu"><h3 class="menu-label">Categories</h3><ul class="menu-list"><li><a class="level is-mobile" href="/en/categories/Explorations/"><span class="level-start"><span class="level-item">Explorations</span></span><span class="level-end"><span class="level-item tag">9</span></span></a></li></ul></div></div></div><div class="card widget" data-type="recent-posts"><div class="card-content"><h3 class="menu-label">Recents</h3><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-12-16T23:37:00.000Z">2026-12-16</time></p><p class="title"><a href="/en/2026/12/16/438c98c8-f668-80e9-89a1-c422f75488ec/">Feature-Based vs Domain-Based Architecture: Finding the Right Balance in an Nx Monorepo</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-10-29T11:14:00.000Z">2026-10-29</time></p><p class="title"><a href="/en/2026/10/29/408c98c8-f668-80ca-bb44-de39d1021df6/">Building Composable Form Fields in Angular</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-08-29T01:07:00.000Z">2026-08-29</time></p><p class="title"><a href="/en/2026/08/29/3cbc98c8-f668-806c-b403-df461346b1ff/">Typed Errors: Is Effect Solving Too Much?</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-07-20T11:56:00.000Z">2026-07-20</time></p><p class="title"><a href="/en/2026/07/20/3a3c98c8-f668-807e-8878-dcd1adf01421/">Don&#039;t Design Components. Discover Them.</a></p></div></article><article class="media"><div class="media-content"><p class="date"><time dateTime="2026-05-14T04:07:00.000Z">2026-05-14</time></p><p class="title"><a href="/en/2026/05/14/360c98c8-f668-8090-a347-c347e2947b34/">Frontend Architecture and the Illusion of Boundaries</a></p></div></article></div></div><div class="card widget" data-type="tags"><div class="card-content"><div class="menu"><h3 class="menu-label">Tags</h3><div class="field is-grouped is-grouped-multiline"><div class="control"><a class="tags has-addons" href="/en/tags/Enginerring/"><span class="tag">Enginerring</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Serviceless/"><span class="tag">Serviceless</span><span class="tag">4</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Porgamming/"><span class="tag">Porgamming</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/FE/"><span class="tag">FE</span><span class="tag">3</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Architecture/"><span class="tag">Architecture</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Design-System/"><span class="tag">Design System</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/AWS/"><span class="tag">AWS</span><span class="tag">2</span></a></div><div class="control"><a class="tags has-addons" href="/en/tags/Logging/"><span class="tag">Logging</span><span class="tag">1</span></a></div></div></div></div></div></div><!--!--></div></div></section><footer class="footer"><div class="container"><div class="level"><div class="level-start"><a class="footer-logo is-block mb-2" href="/en/"><img src="/en/gallery/site/logo.png" alt="Fedeoo&#039;s Blog" height="28"></a><p class="is-size-7"><span>&copy; 2026 Fedeoo</span>  Powered by <a href="https://hexo.io/" target="_blank" rel="noopener">Hexo</a> &amp; <a href="https://github.com/ppoffice/hexo-theme-icarus" target="_blank" rel="noopener">Icarus</a></p></div><div class="level-end"></div></div></div></footer><script src="https://cdn.jsdelivr.net/npm/jquery@3.3.1/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/moment@2.22.2/min/moment-with-locales.min.js"></script><script src="https://cdn.jsdelivr.net/npm/clipboard@2.0.4/dist/clipboard.min.js" defer></script><script>moment.locale("en");</script><script>var IcarusThemeSettings = {
             article: {
                 highlight: {
                     clipboard: true,
