@@ -30,7 +30,7 @@
       "notionTitle": "Command vs Event: It’s About Where the Logic Lives",
       "publishDate": "2026-04-15T10:07:00.000Z",
       "status": "Published",
-      "updated": "2026-04-15T10:53:00.000Z"
+      "updated": "2026-12-17T10:44:00.000Z"
     },
     "360c98c8-f668-8090-a347-c347e2947b34": {
       "filePath": "blog-en/source/_posts/360c98c8-f668-8090-a347-c347e2947b34.md",
@@ -63,6 +63,14 @@
       "publishDate": "2026-10-29T11:14:00.000Z",
       "status": "Published",
       "updated": "2026-10-29T22:09:00.000Z"
+    },
+    "438c98c8-f668-80e9-89a1-c422f75488ec": {
+      "filePath": "blog-en/source/_posts/438c98c8-f668-80e9-89a1-c422f75488ec.md",
+      "lang": "en",
+      "notionTitle": "Feature-Based vs Domain-Based Architecture: Finding the Right Balance in an Nx Monorepo",
+      "publishDate": "2026-12-16T23:37:00.000Z",
+      "status": "Published",
+      "updated": "2026-12-16T23:37:00.000Z"
     }
   }
 }
